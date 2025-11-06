@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  tomcat:
+    image: test-api-image
+    ports:
+      - "8020:8080" # Map host port 8020 to container port 8080 (Tomcat's default)
+    environment:
+      JAVA_OPTS: "-Xmx512m -Xms256m" # Optional: Adjust JVM memory settings
+      # Database connection settings for the app (override database.properties)
+      DB_URL: "jdbc:mysql://host.docker.internal:3306/org_db?serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true"
+      DB_USERNAME: "testuser"
+      DB_PASSWORD: "testpass"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

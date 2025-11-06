@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organization Data Export Service</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+        }
+        .endpoint {
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 4px solid #007bff;
+            border-radius: 4px;
+        }
+        code {
+            background: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        .param {
+            margin: 10px 0;
+        }
+        .method {
+            color: #28a745;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Organization Data Export Service</h1>
+        <p>RESTful web service for exporting organizational data in Apache Parquet format.</p>
+        
+        <div class="endpoint">
+            <h2>API Endpoint</h2>
+            <div class="method">GET</div>
+            <code>/api/v1/export/organization-data</code>
+        </div>
+
+        <h3>Query Parameters</h3>
+        <div class="param">
+            <strong>orgUnitId</strong> (optional): Specific organizational unit ID to export.
+        </div>
+        <div class="param">
+            <strong>includeSubUnits</strong> (optional, default: false): Include child organizational units recursively.
+        </div>
+        <div class="param">
+            <strong>activeOnly</strong> (optional, default: true): Export only active employees and org units.
+        </div>
+
+        <h3>Example Requests</h3>
+        <ul>
+            <li><code>/api/v1/export/organization-data</code> - Export all org units</li>
+            <li><code>/api/v1/export/organization-data?orgUnitId=2</code> - Export specific org unit</li>
+            <li><code>/api/v1/export/organization-data?orgUnitId=2&includeSubUnits=true</code> - Export with sub-units</li>
+            <li><code>/api/v1/export/organization-data?activeOnly=false</code> - Include inactive records</li>
+        </ul>
+
+        <h3>Response</h3>
+        <p>Returns a ZIP file (<code>application/zip</code>) containing:</p>
+        <ul>
+            <li>Parquet files for each organizational unit: <code>{org_unit_code}_employees.parquet</code></li>
+            <li>Manifest JSON file with export metadata</li>
+        </ul>
+    </div>
+</body>
+</html>
+
